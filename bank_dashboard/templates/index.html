@@ -1,34 +1,39 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fechamento das ações bancárias</title>
+  <title>Brazilian Bank Stocks</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
-    <h1>Ações de bancos brasileiros</h1>
-    <p>Preços de fechamento dos últimos três meses</p>
+    <h1>Brazilian bank stocks</h1>
+    <p>Closing prices over the selected period</p>
+    <form action="/" method="get">
+      <label for="period">Período:</label>
+      <select id="period" name="period">{{ period_options }}</select>
+      <button type="submit">Aplicar</button>
+    </form>
   </header>
   <main>
     <section class="grid">{{ ticker_cards }}</section>
   </main>
   <dialog class="modal" id="ticker-modal" aria-labelledby="modal-title">
     <div class="modal-header">
-      <h2 id="modal-title">Informações do ticker</h2>
-      <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">×</button>
+      <h2 id="modal-title">Ticker information</h2>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
     </div>
     <p id="modal-status" role="status" aria-live="polite"></p>
     <dl class="modal-details" id="modal-details" hidden>
-      <dt>Nome</dt><dd data-field="name"></dd>
-      <dt>Setor</dt><dd data-field="sector"></dd>
-      <dt>Indústria</dt><dd data-field="industry"></dd>
-      <dt>País</dt><dd data-field="country"></dd>
-      <dt>Valor de mercado</dt><dd data-field="market_cap"></dd>
-      <dt>Mínima em 3 meses</dt><dd data-field="lowest_in_3mo"></dd>
-      <dt>Máxima em 3 meses</dt><dd data-field="highest_in_3mo"></dd>
-      <dt>Variação em 3 meses</dt><dd data-field="total_variation_in_3mo"></dd>
+      <dt>Name</dt><dd data-field="name"></dd>
+      <dt>Sector</dt><dd data-field="sector"></dd>
+      <dt>Industry</dt><dd data-field="industry"></dd>
+      <dt>Country</dt><dd data-field="country"></dd>
+      <dt>Market cap</dt><dd data-field="market_cap"></dd>
+      <dt>{period} low</dt><dd data-field="lowest_in_period"></dd>
+      <dt>{period} high</dt><dd data-field="highest_in_period"></dd>
+      <dt>{period} change</dt><dd data-field="total_variation_in_period"></dd>
     </dl>
   </dialog>
   <script src="/static/modal.js" defer></script>

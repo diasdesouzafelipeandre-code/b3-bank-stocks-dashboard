@@ -10,18 +10,18 @@ function formatValue(field, value) {
   }
 
   if (field === "market_cap") {
-    return Number(value).toLocaleString("pt-BR");
+    return Number(value).toLocaleString("en-US");
   }
 
-  if (field === "lowest_in_3mo" || field === "highest_in_3mo") {
-    return `R$ ${Number(value).toLocaleString("pt-BR", {
+  if (field === "lowest_in_period" || field === "highest_in_period") {
+    return `R$ ${Number(value).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
   }
 
-  if (field === "total_variation_in_3mo") {
-    const variation = Number(value).toLocaleString("pt-BR", {
+  if (field === "total_variation_in_period") {
+    const variation = Number(value).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -35,14 +35,17 @@ async function showTickerInfo(symbol) {
   modalTitle.textContent = symbol;
   modalDetails.hidden = true;
   modalStatus.hidden = false;
-  modalStatus.textContent = "Carregando informações...";
+  modalStatus.textContent = "Loading information...";
   modal.showModal();
 
   try {
-    const response = await fetch(`/api/tickers/${encodeURIComponent(symbol)}`);
+    const period = new URLSearchParams(window.location.search).get("period") || "3mo";
+    const response = await fetch(
+      `/api/tickers/${encodeURIComponent(symbol)}?period=${encodeURIComponent(period)}`,
+    );
     const info = await response.json();
     if (!response.ok) {
-      throw new Error(info.message || "Não foi possível consultar o ticker.");
+      throw new Error(info.message || "Unable to retrieve ticker information.");
     }
 
     for (const field of modalFields) {
@@ -51,7 +54,7 @@ async function showTickerInfo(symbol) {
     modalStatus.hidden = true;
     modalDetails.hidden = false;
   } catch (error) {
-    modalStatus.textContent = `Erro ao carregar informações: ${error.message}`;
+    modalStatus.textContent = `Error loading information: ${error.message}`;
   }
 }
 
